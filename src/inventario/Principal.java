@@ -41,6 +41,7 @@ public class Principal extends javax.swing.JFrame {
         initComponents();
         // DRY: la vista conserva el mismo modelo durante toda la ejecución.
         this.tblTabla.setModel(modeloProductos);
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -431,14 +432,12 @@ public class Principal extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                // IoC: único lugar donde se crean y conectan las dependencias.
-                BaseDatosProductos baseDatos = new BaseDatosProductos();
-                InformeProductos informe = new InformeProductos(new MasCostosos());
-                InventarioService servicio = new InventarioService(baseDatos, informe);
-                new Principal(servicio).setVisible(true);
-            }
+        java.awt.EventQueue.invokeLater(() -> {
+            // IoC: único lugar donde se crean y conectan las dependencias.
+            BaseDatosProductos baseDatos = new BaseDatosProductos();
+            InformeProductos informe = new InformeProductos(new MasCostosos());
+            InventarioService servicio = new InventarioService(baseDatos, informe);
+            new Login(() -> new Principal(servicio).setVisible(true)).setVisible(true);
         });
     }
 
